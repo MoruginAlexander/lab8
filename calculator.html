@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор стоимости услуги</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1f2937;
+      --secondary: #6b46c1;
+      --accent: #10b981;
+      --light: #f8fafc;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light);
+      color: var(--primary);
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .calculator-container {
+      max-width: 640px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .quantity-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .quantity-input:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.1);
+    }
+
+    .radio-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .radio-option {
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .radio-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .radio-option input[type="radio"]:checked + .radio-option {
+      border-color: var(--secondary);
+      background: rgba(107, 70, 193, 0.1);
+    }
+
+    .radio-option:hover:not(:disabled):not(input[type="radio"]:checked) {
+      border-color: #cbd5e0;
+    }
+
+    .radio-option:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .custom-select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 1rem;
+      background: white url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5"/></svg>') no-repeat right 0.5rem center;
+      appearance: none;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .custom-select:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.1);
+    }
+
+    .checkbox-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+      cursor: pointer;
+    }
+
+    .checkbox-option input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #e2e8f0;
+      border-radius: 4px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .checkbox-option input[type="checkbox"]:checked {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .checkbox-option input[type="checkbox"]:focus {
+      outline: 2px solid var(--secondary);
+      outline-offset: 2px;
+    }
+
+    .checkbox-option span {
+      font-size: 0.875rem;
+    }
+
+    .price-display {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: var(--light);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .price-value {
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .price-label {
+      font-size: 0.875rem;
+      color: #64748b;
+      margin-top: 0.25rem;
+    }
+
+    @media (max-width: 480px) {
+      .radio-group {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator-container">
+    <h2>Калькулятор стоимости услуги</h2>
+
+    <div class="form-group">
+      <label for="quantity">Количество</label>
+      <input type="number" id="quantity" class="quantity-input" min="1" value="1">
+    </div>
+
+    <div class="form-group">
+      <label>Тип услуги</label>
+      <div class="radio-group" id="type-radio-group">
+        <label class="radio-option">
+          <input type="radio" name="service-type" value="type1" checked>
+          <span>Базовый тип</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="service-type" value="type2">
+          <span>С опциями</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="service-type" value="type3">
+          <span>С свойством</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group" id="options-container">
+      <!-- Динамические опции для типа 2 -->
+    </div>
+
+    <div class="form-group" id="property-container">
+      <!-- Динамическая чекбокс-свойство для типа 3 -->
+    </div>
+
+    <div class="price-display" id="price-display">
+      <div class="price-value">0 ₽</div>
+      <div class="price-label">Общая стоимость</div>
+    </div>
+  </div>
+
+  <script>
+    // Данные для расчета цен
+    const priceData = {
+      type1: {
+        name: 'Базовый тип',
+        basePrice: 500, // Базовая цена за единицу
+        options: [], // Нет опций
+        properties: [] // Нет свойств
+      },
+      type2: {
+        name: 'С опциями',
+        basePrice: 300,
+        options: {
+          optA: { label: 'Опция А', price: 100 },
+          optB: { label: 'Опция Б', price: 200 },
+          optC: { label: 'Опция В', price: 350 }
+        },
+        properties: [] // Нет свойств
+      },
+      type3: {
+        name: 'С свойством',
+        basePrice: 400,
+        options: [], // Нет опций
+        properties: {
+          propA: { label: 'Специальная обработка', price: 250 }
+        }
+      }
+    };
+
+    // Элементы DOM
+    const quantityInput = document.getElementById('quantity');
+    const typeRadioGroup = document.getElementById('type-radio-group');
+    const optionsContainer = document.getElementById('options-container');
+    const propertyContainer = document.getElementById('property-container');
+    const priceDisplay = document.getElementById('price-display');
+
+    // Текущий выбранный тип
+    let currentType = 'type1';
+
+    // Функция обновления отображения цен
+    function updatePrice() {
+      const quantity = parseInt(quantityInput.value) || 1;
+      const typeInfo = priceData[currentType];
+      
+      let additionalPrice = 0;
+
+      // Добавляем цену выбранной опции (для типа 2)
+      if (currentType === 'type2') {
+        const select = document.getElementById('option-select');
+        if (select) {
+          const selectedValue = select.value;
+          if (selectedValue && priceData.type2.options[selectedValue]) {
+            additionalPrice += priceData.type2.options[selectedValue].price;
+          }
+        }
+      }
+
+      // Добавляем цену выбранного свойства (для типа 3)
+      if (currentType === 'type3') {
+        const checkboxes = propertyContainer.querySelectorAll('input[type="checkbox"]:checked');
+        if (checkboxes.length > 0) {
+          // Если отмечен хотя бы один чекбокс
+          additionalPrice += priceData.type3.properties.propA.price;
+        }
+      }
+
+      const totalPrice = quantity * (typeInfo.basePrice + additionalPrice);
+      priceDisplay.innerHTML = `
+        <div class="price-value">${totalPrice.toLocaleString()} ₽</div>
+        <div class="price-label">Общая стоимость</div>
+      `;
+    }
+
+    // Функция отрисовки опций для типа 2
+    function renderOptions() {
+      const typeInfo = priceData[currentType];
+      let html = '';
+
+      if (currentType === 'type2' && typeInfo.options.length > 0) {
+        html = `
+          <select id="option-select" class="custom-select" onchange="updatePrice()">
+            <option value="">-- Выберите опцию --</option>
+            ${Object.entries(typeInfo.options).map(([key, value]) => `
+              <option value="${key}" ${key === 'optA' ? 'selected' : ''}>
+                ${value.label} +${value.price} ₽
+              </option>
+            `).join('')}
+          </select>
+        `;
+      }
+
+      optionsContainer.innerHTML = html;
+    }
+
+    // Функция отрисовки свойства для типа 3
+    function renderProperty() {
+      const typeInfo = priceData[currentType];
+      let html = '';
+
+      if (currentType === 'type3' && typeInfo.properties.length > 0) {
+        html = `
+          <div class="checkbox-option" style="margin-top: 0.25rem;">
+            <input type="checkbox" id="property-checkbox" checked onchange="updatePrice()">
+            <span>Специальная обработка +250 ₽</span>
+          </div>
+        `;
+      }
+
+      propertyContainer.innerHTML = html;
+    }
+
+    // Функция переключения видимости элементов
+    function toggleElements() {
+      const isType1 = currentType === 'type1';
+      const isType2 = currentType === 'type2';
+      const isType3 = currentType === 'type3';
+
+      // Скрываем все элементы сначала
+      optionsContainer.style.display = 'none';
+      propertyContainer.style.display = 'none';
+
+      // Показываем нужные элементы в зависимости от типа
+      if (isType2) {
+        optionsContainer.style.display = 'block';
+        renderOptions();
+      } else if (isType3) {
+        propertyContainer.style.display = 'block';
+        renderProperty();
+      } else if (isType1) {
+        // Для типа 1 ничего не отображаем (опции и чекбокс не нужны)
+        renderOptions();
+        renderProperty();
+      }
+
+      updatePrice();
+    }
+
+    // Обрачители событий
+    document.querySelectorAll('input[name="service-type"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        currentType = e.target.value;
+        toggleElements();
+        updatePrice();
+      });
+    });
+
+    // Инициализация при загрузке
+    quantityInput.addEventListener('input', updatePrice);
+    toggleElements();
+    updatePrice();
+  </script>
+</body>
+</html>

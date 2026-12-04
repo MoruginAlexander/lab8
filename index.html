@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab8, Моругин Александр Николаевич, ИН21</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <header id="site-header" class="header-bg py-3">
+    <div class="container d-flex flex-column flex-md-row align-items-center gap-3">
+      <img id="logo" class="logo rounded-circle" src="image.png" alt="Логотип сайта">
+      <div class="header-content text-center text-md-start">
+        <h1 id="site-title" class="h4 site-title mb-2 fw-bold">Лабораторная работа №8</h1>
+        <nav id="main-nav">
+          <ul class="nav flex-column flex-md-row gap-2">
+            <li class="nav-item"><a class="nav-link p-0 fw-bold" href="#top">Главная</a></li>
+            <li class="nav-item"><a class="nav-link p-0 fw-bold" href="#gallery-section">Галерея</a></li>
+            <li class="nav-item"><a class="nav-link p-0 fw-bold" href="#calculator-section">Калькулятор</a></li>
+            <li class="nav-item"><a class="nav-link p-0 fw-bold" href="#table-section">Таблица</a></li>
+            <li class="nav-item"><a class="nav-link p-0 fw-bold" href="#feedback-section">Обратная связь</a></li>
+            <li class="nav-item"><a class="nav-link p-0 fw-bold" href="#site-footer">Контакты</a></li>
+          </ul>
+        </nav>
+        <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2 mt-3">
+          <a href="calculator.html" class="btn btn-custom">Калькулятор с опциями</a>
+          <button type="button" class="btn btn-custom" data-feedback-open>Обратная связь</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="content" class="container py-4">
+
+    <!-- Секция галереи (Задание №7) -->
+    <section id="gallery-section" class="section-bg rounded p-4 mb-4">
+      <h2 class="h3 mb-3">Галерея</h2>
+      <div class="gallery" data-gallery>
+        <button type="button" class="gallery-arrow gallery-arrow-prev" data-gallery-prev aria-label="Предыдущая страница галереи">
+          <span aria-hidden="true">&#10094;</span>
+        </button>
+
+        <div class="gallery-viewport">
+          <ul class="gallery-track" data-gallery-track>
+            <li class="gallery-slide">
+              <img src="gallery/1.jpg" alt="Горный пейзаж" width="800" height="600" loading="lazy">
+            </li>
+            <li class="gallery-slide">
+              <img src="gallery/2.jpg" alt="Городские крыши" width="800" height="600" loading="lazy">
+            </li>
+            <li class="gallery-slide">
+              <img src="gallery/3.jpg" alt="Зал вокзала с людьми" width="800" height="600" loading="lazy">
+            </li>
+            <li class="gallery-slide">
+              <img src="gallery/4.jpg" alt="Кофейные зёрна" width="800" height="600" loading="lazy">
+            </li>
+            <li class="gallery-slide">
+              <img src="gallery/5.jpg" alt="Мёд в чашке" width="800" height="600" loading="lazy">
+            </li>
+            <li class="gallery-slide">
+              <img src="gallery/6.jpg" alt="Человек с собакой у каменной стены" width="800" height="600" loading="lazy">
+            </li>
+            <li class="gallery-slide">
+              <img src="gallery/7.jpg" alt="Вечерний городской пейзаж" width="800" height="600" loading="lazy">
+            </li>
+            <li class="gallery-slide">
+              <img src="gallery/8.jpg" alt="Горная дорога" width="800" height="600" loading="lazy">
+            </li>
+          </ul>
+        </div>
+
+        <button type="button" class="gallery-arrow gallery-arrow-next" data-gallery-next aria-label="Следующая страница галереи">
+          <span aria-hidden="true">&#10095;</span>
+        </button>
+      </div>
+
+      <div class="gallery-pager">
+        <div class="gallery-dots" data-gallery-dots></div>
+        <p class="gallery-status" data-gallery-status aria-live="polite">Страница 1 из 3</p>
+      </div>
+    </section>
+
+    <!-- Секция обратной связи (Задание №8) -->
+    <section id="feedback-section" class="section-bg rounded p-4 mb-4">
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+          <h2 class="h3 mb-2">Обратная связь</h2>
+          <p class="mb-0">
+            Оставьте сообщение через форму: она откроется в модальном окне
+            поверх страницы.
+          </p>
+        </div>
+        <button type="button" class="btn btn-custom" data-feedback-open>
+          Открыть форму
+        </button>
+      </div>
+    </section>
+
+    <div class="row">
+
+      <div class="col-12 col-md-8 order-2 order-md-1">
+        
+<!-- Секция калькулятора (Задание №6) -->
+        <section id="calculator-section" class="section-bg rounded p-4 mb-4">
+          <h2 class="h3 mb-3">Калькулятор стоимости услуги</h2>
+          
+          <!-- Поле ввода количества -->
+          <div class="mb-3">
+            <label for="calc-quantity" class="form-label fw-bold">Количество единиц:</label>
+            <input type="text" class="form-control border-dark" id="calc-quantity" placeholder="Введите целое число">
+          </div>
+
+          <!-- Выбор типа услуги радиокнопками (3 варианта) -->
+          <fieldset class="mb-3">
+            <legend class="col-form-label fw-bold pt-0">Выберите тип услуги:</legend>
+            <div class="form-check">
+              <input class="form-check-input border-dark" type="radio" name="service-type" id="type-1" value="500" data-type="1" checked>
+              <label class="form-check-label" for="type-1">Тип 1 (Базовый) — 500 руб.</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input border-dark" type="radio" name="service-type" id="type-2" value="1000" data-type="2">
+              <label class="form-check-label" for="type-2">Тип 2 (С опциями) — 1000 руб.</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input border-dark" type="radio" name="service-type" id="type-3" value="1500" data-type="3">
+              <label class="form-check-label" for="type-3">Тип 3 (Со свойством) — 1500 руб.</label>
+            </div>
+          </fieldset>
+
+          <!-- Выбор опции товара из списка (отображается только для 2-го типа) -->
+          <div class="mb-3" id="calc-select-container" style="display: none;">
+            <label for="calc-product-select" class="form-label fw-bold">Выберите опцию товара:</label>
+            <select class="form-select border-dark" id="calc-product-select">
+              <option value="200">Опция Стандарт (+200 руб.)</option>
+              <option value="400">Опция Расширенная (+400 руб.)</option>
+              <option value="700">Опция Премиум (+700 руб.)</option>
+            </select>
+          </div>
+
+          <!-- Выбор свойства товара чекбоксом (отображается только для 3-го типа) -->
+          <div class="mb-3 form-check" id="calc-checkbox-container" style="display: none;">
+            <input class="form-check-input border-dark" type="checkbox" id="calc-product-checkbox" data-price="350">
+            <label class="form-check-label fw-bold" for="calc-product-checkbox">
+              Дополнительное свойство товара (+350 руб.)
+            </label>
+          </div>
+
+          <div id="calc-result" class="fw-bold fs-5 mt-3"></div>
+          <div id="calc-error" class="text-danger fw-bold mt-2"></div>
+        </section>
+
+        <section id="links-form-section" class="section-bg rounded p-4 mb-4">
+          <h2 class="h3 mb-3">Гиперссылки и форма</h2>
+
+          <ul class="list-unstyled mb-4 gap-2 d-flex flex-column">
+            <li>
+              <a href="https://kubsu.ru/ru/university">1. Абсолютная гиперссылка на главную страницу сайта kubsu.ru</a>
+            </li>
+            <li>
+              <a href="https://kubsu.ru/">2. Абсолютная гиперссылка на главную страницу сайта kubsu.ru в протоколе https</a>
+            </li>
+            <li>
+              <a href="https://kubsu.ru/">
+                <img src="image.jpg" alt="Ссылка-изображение" width="200" height="120">
+              </a>
+            </li>
+            <li>
+              <a href="index.html" rel="nofollow noopener">4. Сокращённая ссылка на внутреннюю страницу</a>
+            </li>
+            <li>
+              <a href="index.html" rel="nofollow noopener">5. Сокращённая ссылка на главную страницу</a>
+            </li>
+            <li>
+              <a href="#top">6. Ссылка на фрагмент текущей страницы</a>
+            </li>
+            <li>
+              <a href="index.html?param1=1&amp;param2=2&amp;param3=3">7. Ссылка с тремя параметрами в URL</a>
+            </li>
+            <li>
+              <a href="index.html?id=42">8. Ссылка с параметром id в URL</a>
+            </li>
+            <li>
+              <a href="index.html">9. Относительная ссылка на страницу в текущем каталоге</a>
+            </li>
+            <li>
+              <a href="about/meow.html">10. Относительная ссылка на страницу в каталоге about</a>
+            </li>
+            <li>
+              <a href="../index.html">11. Относительная ссылка на страницу в каталоге уровнем выше текущего</a>
+            </li>
+            <li>
+              <a href="../../index.html">12. Относительная ссылка на страницу в каталоге двумя уровнями выше</a>
+            </li>
+            <li>
+              13. Контекстная ссылка в тексте абзаца: чтобы узнать подробности,
+              <a href="https://kubsu.ru/">перейдите на сайт Кубанского государственного университета</a>,
+              там размещена вся необходимая информация.
+            </li>
+            <li>
+              <a href="https://kubsu.ru/#footer">14. Ссылка на фрагмент страницы стороннего сайта</a>
+            </li>
+            <li>
+              15. Ссылки из областей картинки:
+              <br>
+              <img src="image.jpg" alt="Карта с областями" usemap="#image-map" width="400" height="267" class="mt-2 img-fluid">
+              <map name="image-map" id="image-map">
+                <area shape="rect" coords="20,50,180,200" href="https://kubsu.ru/" alt="Прямоугольная область">
+                <area shape="circle" coords="300,130,60" href="https://kubsu.ru/sveden/common" alt="Круглая область">
+              </map>
+            </li>
+            <li>
+              <a href="">16. Ссылка с пустым href</a>
+            </li>
+            <li>
+              <a>17. Ссылка без href</a>
+            </li>
+            <li>
+              <a href="https://kubsu.ru/" rel="nofollow">18. Ссылка, по которой запрещён переход поисковикам</a>
+            </li>
+            <li>
+              <a href="https://kubsu.ru/" rel="nofollow">19. Ссылка, запрещённая для индексации поисковиками</a>
+            </li>
+            <li>
+              20. Нумерованный список ссылок с подписями title:
+              <ol>
+                <li><a href="https://kubsu.ru/" title="Главная страница КубГУ">КубГУ - главная</a></li>
+                <li><a href="https://kubsu.ru/about" title="О университете">О университете</a></li>
+                <li><a href="https://kubsu.ru/contacts" title="Контакты">Контакты</a></li>
+              </ol>
+            </li>
+            <li>
+              <a href="ftp://ftp.example.com/files/document.zip">21. Ссылка на файл на FTP-сервере</a>
+            </li>
+          </ul>
+
+          <section id="form-section">
+            <h2 class="h4 mb-3">Форма</h2>
+            <form action="https://vash-said.ru" method="post">
+              <div class="mb-3">
+                <label for="fullname" class="form-label fw-bold">ФИО:</label>
+                <input type="text" class="form-control border-dark" name="fullname" id="fullname" required placeholder="Иванов Иван Иванович" pattern="^[A-Za-zА-Яа-яЁё\s]+$" title="Пожалуйста, используйте только буквы и пробелы">
+              </div>
+
+              <div class="mb-3">
+                <label for="phone" class="form-label fw-bold">Телефон:</label>
+                <input type="tel" class="form-control border-dark" name="phone" id="phone" pattern="[0-9+]{10,}" title="Формат: +7... или 10 цифр" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label fw-bold">E-mail:</label>
+                <input type="email" class="form-control border-dark" name="email" id="email" required placeholder="example@mail.com">
+              </div>
+
+              <div class="mb-3">
+                <label for="birthday" class="form-label fw-bold">Дата рождения:</label>
+                <input type="date" class="form-control border-dark" name="birthday" id="birthday" max="2008-09-23" required>
+              </div>
+
+              <fieldset class="mb-3">
+                <legend class="col-form-label fw-bold pt-0">Пол:</legend>
+                <div class="form-check">
+                  <input class="form-check-input border-dark" type="radio" name="gender" id="male" value="male" required>
+                  <label class="form-check-label" for="male">Мужской</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input border-dark" type="radio" name="gender" id="female" value="female">
+                  <label class="form-check-label" for="female">Женский</label>
+                </div>
+              </fieldset>
+
+              <div class="mb-3">
+                <label for="languages" class="form-label fw-bold">Любимый язык программирования:</label>
+                <select multiple class="form-select border-dark" name="languages" id="languages" required>
+                  <option>Pascal</option>
+                  <option>C</option>
+                  <option>C++</option>
+                  <option>JavaScript</option>
+                  <option>PHP</option>
+                  <option>Python</option>
+                  <option>Java</option>
+                  <option>Haskell</option>
+                  <option>Clojure</option>
+                  <option>Prolog</option>
+                  <option>Scala</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="bio" class="form-label fw-bold">Биография:</label>
+                <textarea class="form-control border-dark" name="bio" id="bio" rows="5" required placeholder="Расскажите о себе..."></textarea>
+              </div>
+
+              <div class="form-check mb-4">
+                <input class="form-check-input border-dark" type="checkbox" id="contract" name="contract" required>
+                <label class="form-check-label fw-bold" for="contract">C контрактом ознакомлен(-а)</label>
+              </div>
+
+              <button type="submit" class="btn btn-custom">Сохранить</button>
+            </form>
+          </section>
+        </section>
+      </div>
+
+      <div class="col-12 col-md-4 order-1 order-md-2 mb-4 mb-md-0">
+        <section id="table-section" class="section-bg rounded p-4 h-100">
+          <h2 class="h4 mb-3">Таблица</h2>
+          <div class="table-responsive">
+            <table id="data-table" class="table table-bordered border-dark table-striped bg-white">
+              <thead class="table-custom">
+                <tr>
+                  <th class="border-dark">№</th>
+                  <th class="border-dark">Название</th>
+                  <th class="border-dark">Количество</th>
+                  <th class="border-dark">Цена</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border-dark">1</td>
+                  <td class="border-dark">Товар A</td>
+                  <td class="border-dark">10</td>
+                  <td class="border-dark">100</td>
+                </tr>
+                <tr>
+                  <td class="border-dark">2</td>
+                  <td class="border-dark">Товар B</td>
+                  <td class="border-dark">20</td>
+                  <td class="border-dark">200</td>
+                </tr>
+                <tr>
+                  <td class="border-dark">3</td>
+                  <td colspan="2" class="border-dark">Товар C — объединённые ячейки</td>
+                  <td class="border-dark">300</td>
+                </tr>
+                <tr>
+                  <td class="border-dark">4</td>
+                  <td class="border-dark">Товар D</td>
+                  <td rowspan="2" class="border-dark">50</td>
+                  <td class="border-dark">400</td>
+                </tr>
+                <tr>
+                  <td class="border-dark">5</td>
+                  <td class="border-dark">Товар E</td>
+                  <td class="border-dark">500</td>
+                </tr>
+                <tr>
+                  <td class="border-dark">6</td>
+                  <td class="border-dark">Товар F</td>
+                  <td class="border-dark">60</td>
+                  <td class="border-dark">600</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <footer id="site-footer" class="header-bg py-4 mt-auto">
+    <div class="container">
+      <p id="copyright" class="mb-0 text-dark">&copy; Моругин Александр</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно с формой обратной связи (Задание №8) -->
+  <dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-title">
+    <div class="feedback-dialog__inner">
+      <div class="feedback-dialog__header">
+        <h2 id="feedback-title" class="feedback-dialog__title">Обратная связь</h2>
+        <button type="button" class="feedback-dialog__close" data-feedback-close aria-label="Закрыть форму">
+          &times;
+        </button>
+      </div>
+
+      <!-- Для реальной отправки замените action на свой endpoint formcarry.com или slapform.com -->
+      <form id="feedback-form" class="feedback-form" action="https://flowform.to/samaya6831+lab8@gmail.com" method="post">
+        <div class="feedback-field">
+          <label for="feedback-fullname">ФИО *</label>
+          <input type="text" class="form-control" id="feedback-fullname" name="fullname" autocomplete="name" placeholder="Иванов Иван Иванович" pattern="[A-Za-zА-Яа-яЁё\s-]+" title="Только буквы, пробелы и дефис" required>
+        </div>
+
+        <div class="feedback-field">
+          <label for="feedback-email">Email *</label>
+          <input type="email" class="form-control" id="feedback-email" name="email" autocomplete="email" placeholder="example@mail.com" required>
+        </div>
+
+        <div class="feedback-field">
+          <label for="feedback-phone">Телефон *</label>
+          <input type="tel" class="form-control" id="feedback-phone" name="phone" autocomplete="tel" placeholder="+7 (900) 000-00-00" pattern="\+?(?:[0-9][\s\(\)\-]*){10,15}" title="Введите номер телефона: 10–15 цифр, можно использовать +, пробелы, скобки и дефисы" required>
+        </div>
+
+        <div class="feedback-field">
+          <label for="feedback-organization">Организация</label>
+          <input type="text" class="form-control" id="feedback-organization" name="organization" autocomplete="organization" placeholder="Название организации" maxlength="120">
+        </div>
+
+        <div class="feedback-field feedback-field--wide">
+          <label for="feedback-message">Сообщение *</label>
+          <textarea class="form-control" id="feedback-message" name="message" rows="3" maxlength="2000" placeholder="Введите текст сообщения..." required></textarea>
+        </div>
+
+        <label class="feedback-consent" for="feedback-consent">
+          <input type="checkbox" id="feedback-consent" name="consent" value="Да" required>
+          <span>Согласен(-на) с политикой обработки персональных данных *</span>
+        </label>
+
+        <p id="feedback-status" class="feedback-status" role="status" aria-live="polite"></p>
+
+        <div class="feedback-actions">
+          <button type="submit" class="btn btn-custom feedback-submit" id="feedback-submit">Отправить</button>
+        </div>
+
+        <p class="feedback-hint">* — обязательные поля</p>
+
+        <div class="feedback-honeypot" aria-hidden="true">
+          <input type="text" id="feedback-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+
+        <input type="hidden" name="_subject" value="Обратная связь с сайта">
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Подключение внешних скриптов с атрибутом defer -->
+  <script src="script.js" defer></script>
+  <script src="feedback.js" defer></script>
+</body>
+</html>
